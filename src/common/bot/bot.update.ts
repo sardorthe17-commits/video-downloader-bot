@@ -80,13 +80,23 @@ export class BotService implements OnModuleInit, OnModuleDestroy {
     console.log('✅ Bot ishga tushdi!');
   }
 
+  // Render'da "Secret File" sifatida yuklangan bo'lsa /etc/secrets/cookies.txt'dan,
+  // aks holda (lokal kompyuterda) loyiha papkasidagi cookies.txt'dan o'qiydi
+  private getCookiesPath(): string {
+    const renderSecretPath = '/etc/secrets/cookies.txt';
+    if (fs.existsSync(renderSecretPath)) {
+      return renderSecretPath;
+    }
+    return path.join(process.cwd(), 'cookies.txt');
+  }
+
   private async getVideoInfo(url: string): Promise<{ title: string; description: string }> {
     try {
       const info: any = await ytDlp(url, {
         dumpSingleJson: true,
         noCheckCertificate: true,
         addHeader: 'user-agent:Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36',
-        cookies: path.join(process.cwd(), 'cookies.txt'),
+        cookies: this.getCookiesPath(),
         jsRuntimes: 'node',
         remoteComponents: 'ejs:github',
       } as any);
@@ -123,7 +133,7 @@ export class BotService implements OnModuleInit, OnModuleDestroy {
         mergeOutputFormat: 'mp4',
         noCheckCertificate: true,
         addHeader: 'user-agent:Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36',
-        cookies: path.join(process.cwd(), 'cookies.txt'),
+        cookies: this.getCookiesPath(),
         jsRuntimes: 'node',
         remoteComponents: 'ejs:github',
       } as any);
@@ -171,7 +181,7 @@ export class BotService implements OnModuleInit, OnModuleDestroy {
         format: 'bestaudio',
         noCheckCertificate: true,
         addHeader: 'user-agent:Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36',
-        cookies: path.join(process.cwd(), 'cookies.txt'),
+        cookies: this.getCookiesPath(),
         jsRuntimes: 'node',
         remoteComponents: 'ejs:github',
       } as any);

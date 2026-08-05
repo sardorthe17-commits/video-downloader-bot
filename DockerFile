@@ -1,13 +1,16 @@
 FROM node:24-slim
 
+# ffmpeg (video birlashtirish uchun) va python3 (yt-dlp-exec preinstall tekshiruvi uchun)
 RUN apt-get update && \
     apt-get install -y --no-install-recommends ffmpeg python3 ca-certificates && \
     rm -rf /var/lib/apt/lists/*
 
+# pnpm o'rnatish
 RUN npm install -g pnpm
 
 WORKDIR /app
 
+# Avval faqat paket fayllarini nusxalaymiz (keshlash uchun tezroq build)
 COPY package.json pnpm-lock.yaml ./
 
 RUN pnpm install --frozen-lockfile
