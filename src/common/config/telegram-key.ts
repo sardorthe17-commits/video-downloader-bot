@@ -1,0 +1,1 @@
+export const getTelegramKey = (): string => process.env.TELEGRAM_SECRET_KEY as string
